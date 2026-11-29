@@ -5,23 +5,44 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>Apurba Dutta | Full Stack Web Developer (MERN) | Portfolio</title>
+    <!-- Prevent theme flash (FOUC) before React hydrates -->
+    <script>
+      (function () {
+        try {
+          var stored = localStorage.getItem("portfolio-theme") || "system";
+          var resolved =
+            stored === "system"
+              ? window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light"
+              : stored === "light"
+                ? "light"
+                : "dark";
+          document.documentElement.setAttribute("data-theme", resolved);
+          document.documentElement.setAttribute("data-theme-mode", stored);
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "dark");
+        }
+      })();
+    </script>
+
+    <title>Apurba Dutta | Software Engineer | Portfolio</title>
 
     <meta
       name="description"
-      content="Apurba Dutta is a Full Stack Web Developer specializing in MERN stack (React, Node.js, MongoDB). Building modern web apps, automation systems, funnels, and AI solutions."
+      content="Apurba Dutta is a Software Engineer passionate about building modern web applications, intelligent automation, and meaningful digital experiences."
     />
 
     <meta
       name="keywords"
-      content="Apurba Dutta, Full Stack Developer, MERN Developer, React Developer, Node.js Developer, Web Developer India, Software Engineer, Portfolio, JavaScript Developer"
+      content="Apurba Dutta, Software Engineer, Full Stack Developer, MERN Developer, React Developer, Node.js Developer, Web Developer India, Portfolio, JavaScript Developer"
     />
 
     <meta name="author" content="Apurba Dutta" />
     <meta name="robots" content="index, follow" />
 
     <!-- Canonical URL -->
-    <link rel="canonical" href="https://apurbadutta.lol/" />
+    <link rel="canonical" href="https://apurbo-dutta.me/" />
 
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="/favicon.png" />
@@ -30,28 +51,28 @@
     <meta property="og:type" content="website" />
     <meta
       property="og:title"
-      content="Apurba Dutta | Full Stack Web Developer"
+      content="Apurba Dutta | Software Engineer"
     />
     <meta
       property="og:description"
-      content="Full Stack MERN Developer building real-world applications, automation systems, funnels, and AI agents."
+      content="Software Engineer passionate about building modern web applications, intelligent automation, and meaningful digital experiences."
     />
     <meta
       property="og:image"
       content="https://i.ibb.co/CKt3KT13/og-apurbadutta.png"
     />
-    <meta property="og:url" content="https://apurbadutta.lol/" />
+    <meta property="og:url" content="https://apurbo-dutta.me/" />
     <meta property="og:site_name" content="Apurba Dutta Portfolio" />
 
     <!-- Twitter SEO -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta
       name="twitter:title"
-      content="Apurba Dutta | Full Stack Web Developer"
+      content="Apurba Dutta | Software Engineer"
     />
     <meta
       name="twitter:description"
-      content="MERN Stack Developer building scalable web apps, automation funnels, and AI-based solutions."
+      content="Software Engineer passionate about building modern web applications, intelligent automation, and meaningful digital experiences."
     />
     <meta
       name="twitter:image"
@@ -60,22 +81,22 @@
     <meta name="twitter:site" content="@apurbadutta2003" />
     <meta name="twitter:creator" content="@apurbadutta2003" />
 
-    <!-- Geo Targeting (optional but helpful) -->
+    <!-- Geo Targeting -->
     <meta name="geo.region" content="IN-WB" />
     <meta name="geo.placename" content="Kolkata, India" />
 
     <!-- Theme color -->
-    <meta name="theme-color" content="#0f172a" />
+    <meta name="theme-color" content="#0b0d12" />
 
-    <!-- Structured Data (VERY IMPORTANT for SEO) -->
+    <!-- Structured Data -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
         "@type": "Person",
         "name": "Apurba Dutta",
-        "url": "https://apurbadutta.lol/",
+        "url": "https://apurbo-dutta.me/",
         "image": "https://i.ibb.co/CKt3KT13/og-apurbadutta.png",
-        "jobTitle": "Full Stack Web Developer",
+        "jobTitle": "Software Engineer",
         "worksFor": {
           "@type": "Organization",
           "name": "DynamicPro Technology Solutions"
@@ -90,9 +111,12 @@
     </script>
 
     <!-- Google Fonts Playfair Display & Inter -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
 
     <!-- Font Awesome -->
     <link
@@ -105,8 +129,8 @@
 
   <body>
     <noscript>
-      Apurba Dutta - Full Stack Web Developer portfolio. Please enable
-      JavaScript to view this site.
+      Apurba Dutta - Software Engineer portfolio. Please enable JavaScript to
+      view this site.
     </noscript>
 
     <div id="root"></div>

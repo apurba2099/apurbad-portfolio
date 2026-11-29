@@ -1,0 +1,74 @@
+/* ============================================================
+   THEME SWITCHER — Compact Segmented Pill (Light / Dark / System)
+   ============================================================ */
+.theme-switcher {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  z-index: 1000;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  padding: 4px;
+  border-radius: 9999px;
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-shadow);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
+}
+
+@media (max-width: 640px) {
+  .theme-switcher {
+    top: 14px;
+    right: 14px;
+    padding: 3px;
+  }
+}
+
+.theme-switcher-btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 9999px;
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease, transform 0.15s ease, box-shadow 0.2s ease;
+  outline: none;
+}
+
+.theme-switcher-btn:hover {
+  color: var(--text-primary);
+  background: var(--bg-card-hover);
+}
+
+.theme-switcher-btn:focus-visible {
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.theme-switcher-btn.active {
+  color: var(--switcher-active-text);
+}
+
+.theme-switcher-active-bg {
+  position: absolute;
+  inset: 0;
+  border-radius: 9999px;
+  background: var(--switcher-active-bg);
+  box-shadow: var(--switcher-active-shadow);
+  z-index: 0;
+}
+
+.theme-switcher-icon {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}

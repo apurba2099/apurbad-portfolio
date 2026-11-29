@@ -132,7 +132,7 @@ export function generatePortfolioEmail({ name, email, message }) {
           <tr>
             <td style="padding: 20px 32px; background-color: #080808; border-top: 1px solid rgba(255, 255, 255, 0.06); text-align: center;">
               <p style="margin: 0; font-size: 11px; color: #52525b; line-height: 1.5;">
-                This message was securely submitted through <a href="https://apurbadutta.lol" style="color: #71717a; text-decoration: underline;">Apurba Dutta's Portfolio</a>.
+                This message was securely submitted through <a href="https://apurbo-dutta.me" style="color: #71717a; text-decoration: underline;">Apurba Dutta's Portfolio</a>.
               </p>
             </td>
           </tr>

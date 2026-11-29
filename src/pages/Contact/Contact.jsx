@@ -30,7 +30,7 @@ const connectLinks = [
   },
   {
     name: "Email",
-    url: "mailto:contact@apurbadutta.lol",
+    url: "mailto:contact@apurbo-dutta.me",
   },
 ];
 

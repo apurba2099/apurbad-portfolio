@@ -1,5 +1,11 @@
 import { useNavigate } from "react-router-dom";
+// eslint-disable-next-line no-unused-vars
+import { motion } from "motion/react";
 import { usePageTitle } from "../../hooks/usePageTitle";
+import {
+  staggerContainerVariants,
+  staggerItemVariants,
+} from "../../components/Motion/motionVariants";
 import "./Archive.css";
 
 const folders = [
@@ -40,12 +46,20 @@ export default function Archive() {
       </div>
 
       {/* Folder Row */}
-      <div className="archive-folders-wrap">
+      <motion.div
+        className="archive-folders-wrap"
+        variants={staggerContainerVariants(0.07)}
+        initial="hidden"
+        animate="visible"
+      >
         {folders.map((folder) => (
-          <button
+          <motion.button
             key={folder.label}
             type="button"
             className="ref-folder-card card-hover"
+            variants={staggerItemVariants}
+            whileHover={{ y: -3 }}
+            whileTap={{ scale: 0.97 }}
             onClick={() => navigate(folder.route)}
             aria-label={`Open ${folder.label} folder`}
           >
@@ -64,9 +78,9 @@ export default function Archive() {
               </svg>
             </span>
             <span className="ref-folder-name font-mono">{folder.label}</span>
-          </button>
+          </motion.button>
         ))}
-      </div>
+      </motion.div>
     </div>
   );
 }

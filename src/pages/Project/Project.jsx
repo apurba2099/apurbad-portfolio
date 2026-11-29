@@ -1,5 +1,14 @@
 import { useNavigate } from "react-router-dom";
+// eslint-disable-next-line no-unused-vars
+import { motion } from "motion/react";
 import { usePageTitle } from "../../hooks/usePageTitle";
+import { ScrollReveal } from "../../components/Motion/MotionPrimitives";
+import {
+  VIEWPORT_ONCE,
+  HOVER_LIFT,
+  staggerContainerVariants,
+  staggerItemVariants,
+} from "../../components/Motion/motionVariants";
 import "./Project.css";
 
 import project_1 from "../../assets/images/project-1.png";
@@ -165,7 +174,12 @@ export default function Project() {
   const clientProjects = projects.filter((p) => p.type === "client-project");
 
   const renderProjectCard = (project) => (
-    <div key={project.id} className="ref-project-card card-hover">
+    <motion.div
+      key={project.id}
+      variants={staggerItemVariants}
+      whileHover={HOVER_LIFT}
+      className="ref-project-card card-hover"
+    >
       <div className="ref-project-thumb">
         <img
           src={project.backgroundImage}
@@ -231,7 +245,7 @@ export default function Project() {
           ))}
         </div>
       )}
-    </div>
+    </motion.div>
   );
 
   return (
@@ -264,23 +278,34 @@ export default function Project() {
 
       {/* Regular Projects Section */}
       <section className="projects-subsection">
-        <div className="projects-grid">
+        <motion.div
+          className="projects-grid"
+          variants={staggerContainerVariants(0.05)}
+          initial="hidden"
+          animate="visible"
+        >
           {regularProjects.map(renderProjectCard)}
-        </div>
+        </motion.div>
       </section>
 
       {/* Client Projects Subsection */}
       {clientProjects.length > 0 && (
-        <section className="projects-subsection client-projects-section">
+        <ScrollReveal className="projects-subsection client-projects-section">
           <div className="subsection-header">
             <h2 className="section-heading subsection-heading">
               Client Projects
             </h2>
           </div>
-          <div className="projects-grid">
+          <motion.div
+            className="projects-grid"
+            variants={staggerContainerVariants(0.05)}
+            initial="hidden"
+            whileInView="visible"
+            viewport={VIEWPORT_ONCE}
+          >
             {clientProjects.map(renderProjectCard)}
-          </div>
-        </section>
+          </motion.div>
+        </ScrollReveal>
       )}
     </div>
   );

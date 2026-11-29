@@ -118,7 +118,7 @@ export default async function handler(req, res) {
       message: message.trim(),
     });
 
-    const textBody = `New Contact Message — Apurba Dutta Portfolio\n\nFrom: ${name.trim()} (${email.trim()})\n\nMessage:\n${message.trim()}\n\n---\nSubmitted via https://apurbadutta.lol`;
+    const textBody = `New Contact Message — Apurba Dutta Portfolio\n\nFrom: ${name.trim()} (${email.trim()})\n\nMessage:\n${message.trim()}\n\n---\nSubmitted via https://apurbo-dutta.me`;
 
     // Send Mail
     await transporter.sendMail({
