@@ -1,6 +1,6 @@
 # 🌐 Apurba Dutta — Personal Portfolio
 
-[![Live](https://img.shields.io/badge/Live-apurbadutta.lol-8b5cf6?style=flat-square&logo=vercel)](https://apurbadutta.lol)
+[![Live](https://img.shields.io/badge/Live-apurbadutta.me-8b5cf6?style=flat-square&logo=vercel)](https://apurbadutta.me)
 [![React](https://img.shields.io/badge/React-19-61DAFB?style=flat-square&logo=react)](https://react.dev)
 [![Firebase](https://img.shields.io/badge/Firebase-v9-FFCA28?style=flat-square&logo=firebase)](https://firebase.google.com)
 
@@ -58,7 +58,7 @@ Messages posted by the currently signed-in user show a purple left-border accent
 | **Auth** | Firebase Auth — Google Sign-In (OAuth popup) |
 | **Database** | Cloud Firestore (real-time `onSnapshot`) |
 | **Notifications** | React Toastify |
-| **Deployment** | Vercel (production) + GoDaddy (domain `apurbadutta.lol`) |
+| **Deployment** | Vercel (production) + custom domain `apurbadutta.me` |
 | **Version Control** | Git & GitHub |
 
 ---
@@ -158,4 +158,4 @@ This project is open-source and available under the [MIT License](LICENSE).
 
 ---
 
-> Built with ❤️ by **Apurba Dutta** — [apurbadutta.lol](https://apurbadutta.lol)
+> Built with ❤️ by **Apurba Dutta** — [apurbadutta.me](https://apurbadutta.me)
