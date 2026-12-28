@@ -1,7 +1,6 @@
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 // eslint-disable-next-line no-unused-vars
 import { motion } from "motion/react";
-import { usePageTitle } from "../../hooks/usePageTitle";
 import { ScrollReveal } from "../../components/Motion/MotionPrimitives";
 import {
   VIEWPORT_ONCE,
@@ -9,19 +8,20 @@ import {
   staggerContainerVariants,
   staggerItemVariants,
 } from "../../components/Motion/motionVariants";
+import { FaGithub } from "react-icons/fa";
 import "./Project.css";
 
-import project_1 from "../../assets/images/project-1.png";
-import project_2 from "../../assets/images/project-2.png";
-import project_3 from "../../assets/images/project-3.png";
-import project_4 from "../../assets/images/project-4.png";
-import project_5 from "../../assets/images/project-5.png";
-import project_6 from "../../assets/images/project-6.png";
-import project_7 from "../../assets/images/project-7.png";
-import project_8 from "../../assets/images/project-8.png";
-import project_9 from "../../assets/images/project-9.png";
-import project_10 from "../../assets/images/project-10.png";
-import project_11 from "../../assets/images/project-11.png";
+import project_1 from "../../assets/images/project-1.webp";
+import project_2 from "../../assets/images/project-2.webp";
+import project_3 from "../../assets/images/project-3.webp";
+import project_4 from "../../assets/images/project-4.webp";
+import project_5 from "../../assets/images/project-5.webp";
+import project_6 from "../../assets/images/project-6.webp";
+import project_7 from "../../assets/images/project-7.webp";
+import project_8 from "../../assets/images/project-8.webp";
+import project_9 from "../../assets/images/project-9.webp";
+import project_10 from "../../assets/images/project-10.webp";
+import project_11 from "../../assets/images/project-11.webp";
 
 const projects = [
   {
@@ -167,8 +167,6 @@ const projects = [
 ];
 
 export default function Project() {
-  const navigate = useNavigate();
-  usePageTitle("Projects");
 
   const regularProjects = projects.filter((p) => p.type !== "client-project");
   const clientProjects = projects.filter((p) => p.type === "client-project");
@@ -201,7 +199,7 @@ export default function Project() {
               title="Source Code"
               aria-label={`View ${project.title} source on GitHub`}
             >
-              <i className="fa-brands fa-github"></i>
+              <FaGithub aria-hidden="true" />
             </a>
           )}
           {project.liveLink && (
@@ -249,13 +247,10 @@ export default function Project() {
   );
 
   return (
-    <div className="projects-page-container">
+    <main className="projects-page-container">
       {/* Top Header with Back Button */}
       <div className="page-header-row">
-        <button
-          type="button"
-          className="back-icon-btn"
-          onClick={() => navigate("/")}
+        <Link className="back-icon-btn" to="/"
           aria-label="Go back"
         >
           <svg
@@ -272,7 +267,7 @@ export default function Project() {
             <path d="m12 19-7-7 7-7"></path>
             <path d="M19 12H5"></path>
           </svg>
-        </button>
+        </Link>
         <h1 className="section-heading !mb-0">Projects</h1>
       </div>
 
@@ -307,6 +302,6 @@ export default function Project() {
           </motion.div>
         </ScrollReveal>
       )}
-    </div>
+    </main>
   );
 }

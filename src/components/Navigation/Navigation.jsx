@@ -1,8 +1,9 @@
-import { useNavigate, useLocation } from "react-router-dom";
-// eslint-disable-next-line no-unused-vars
+import { Link, useLocation } from "react-router-dom";
 import { motion } from "motion/react";
 import { SPRING_PILL } from "../Motion/motionVariants";
 import "./Navigation.css";
+
+const MotionLink = motion.create(Link);
 
 const NAV_ITEMS = [
   {
@@ -114,7 +115,6 @@ const NAV_ITEMS = [
 ];
 
 export default function Navigation() {
-  const navigate = useNavigate();
   const location = useLocation();
   const currentPath = location.pathname;
 
@@ -123,11 +123,10 @@ export default function Navigation() {
       {NAV_ITEMS.map((item) => {
         const active = item.isActive(currentPath);
         return (
-          <motion.button
+          <MotionLink
             key={item.path}
-            type="button"
             className={`ref-nav-btn ${active ? "active" : ""}`}
-            onClick={() => navigate(item.path)}
+            to={item.path}
             aria-label={item.label}
             aria-current={active ? "page" : undefined}
             whileTap={{ scale: 0.92 }}
@@ -144,7 +143,7 @@ export default function Navigation() {
               )}
               <span className="ref-nav-icon-inner">{item.icon}</span>
             </span>
-          </motion.button>
+          </MotionLink>
         );
       })}
     </nav>

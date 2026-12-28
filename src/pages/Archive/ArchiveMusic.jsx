@@ -1,19 +1,13 @@
-import { useNavigate } from "react-router-dom";
-import { usePageTitle } from "../../hooks/usePageTitle";
+import { Link } from "react-router-dom";
 import "./Archive.css";
 
 export default function ArchiveMusic() {
-  const navigate = useNavigate();
-  usePageTitle("Music");
 
   return (
-    <div className="archive-page-container">
+    <main className="archive-page-container">
       {/* Top Header with Back Button */}
       <div className="page-header-row">
-        <button
-          type="button"
-          className="back-icon-btn"
-          onClick={() => navigate("/archive")}
+        <Link className="back-icon-btn" to="/archive"
           aria-label="Go back to archive"
         >
           <svg
@@ -30,7 +24,7 @@ export default function ArchiveMusic() {
             <path d="m12 19-7-7 7-7"></path>
             <path d="M19 12H5"></path>
           </svg>
-        </button>
+        </Link>
         <h1 className="section-heading !mb-0">Music</h1>
       </div>
 
@@ -48,6 +42,6 @@ export default function ArchiveMusic() {
           title="Spotify Playlist"
         ></iframe>
       </div>
-    </div>
+    </main>
   );
 }

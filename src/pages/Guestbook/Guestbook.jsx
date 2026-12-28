@@ -1,6 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { usePageTitle } from "../../hooks/usePageTitle";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { FaGoogle } from "react-icons/fa";
 import {
   signInWithPopup,
@@ -16,7 +15,7 @@ import {
   serverTimestamp,
 } from "firebase/firestore";
 import { auth, googleProvider, db } from "../../firebase.js";
-import guestbookBanner from "./image/guestBook.png";
+import guestbookBanner from "./image/guestBook.webp";
 import "./Guestbook.css";
 
 function formatDate(timestamp) {
@@ -68,8 +67,6 @@ function MessageCard({ msg, isOwn }) {
 }
 
 export default function Guestbook() {
-  const navigate = useNavigate();
-  usePageTitle("Guestbook");
 
   const [user, setUser] = useState(null);
   const [authLoading, setAuthLoading] = useState(true);
@@ -122,7 +119,7 @@ export default function Guestbook() {
     setSignInError("");
     try {
       await signInWithPopup(auth, googleProvider);
-    } catch (err) {
+    } catch {
       setSignInError("Failed to sign in. Please try again.");
     }
   };
@@ -154,7 +151,7 @@ export default function Guestbook() {
         message: trimmed,
         createdAt: serverTimestamp(),
       });
-    } catch (err) {
+    } catch {
       setMessage(trimmed);
       setPostError("Failed to post message. Please try again.");
     }
@@ -173,10 +170,7 @@ export default function Guestbook() {
         {/* Top Header Row with Back Button */}
         <div className="gb-header-section">
           <div className="gb-title-row">
-            <button
-              type="button"
-              className="back-icon-btn gb-back-btn"
-              onClick={() => navigate("/")}
+            <Link className="back-icon-btn gb-back-btn" to="/"
               aria-label="Go back"
             >
               <svg
@@ -193,7 +187,7 @@ export default function Guestbook() {
                 <path d="m12 19-7-7 7-7"></path>
                 <path d="M19 12H5"></path>
               </svg>
-            </button>
+            </Link>
             <h1 className="gb-main-heading font-serif">
               Guestbook<span style={{ color: "var(--accent)" }}>.</span>
             </h1>

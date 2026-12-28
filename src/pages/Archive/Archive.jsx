@@ -1,12 +1,12 @@
-import { useNavigate } from "react-router-dom";
-// eslint-disable-next-line no-unused-vars
+import { Link } from "react-router-dom";
 import { motion } from "motion/react";
-import { usePageTitle } from "../../hooks/usePageTitle";
 import {
   staggerContainerVariants,
   staggerItemVariants,
 } from "../../components/Motion/motionVariants";
 import "./Archive.css";
+
+const MotionLink = motion.create(Link);
 
 const folders = [
   { label: "music", route: "/archive/music" },
@@ -14,17 +14,12 @@ const folders = [
 ];
 
 export default function Archive() {
-  const navigate = useNavigate();
-  usePageTitle("Archives");
 
   return (
-    <div className="archive-page-container">
+    <main className="archive-page-container">
       {/* Top Header with Back Button */}
       <div className="page-header-row">
-        <button
-          type="button"
-          className="back-icon-btn"
-          onClick={() => navigate("/")}
+        <Link className="back-icon-btn" to="/"
           aria-label="Go back"
         >
           <svg
@@ -41,7 +36,7 @@ export default function Archive() {
             <path d="m12 19-7-7 7-7"></path>
             <path d="M19 12H5"></path>
           </svg>
-        </button>
+        </Link>
         <h1 className="section-heading !mb-0">Archives</h1>
       </div>
 
@@ -53,14 +48,13 @@ export default function Archive() {
         animate="visible"
       >
         {folders.map((folder) => (
-          <motion.button
+          <MotionLink
             key={folder.label}
-            type="button"
             className="ref-folder-card card-hover"
             variants={staggerItemVariants}
             whileHover={{ y: -3 }}
             whileTap={{ scale: 0.97 }}
-            onClick={() => navigate(folder.route)}
+            to={folder.route}
             aria-label={`Open ${folder.label} folder`}
           >
             <span className="ref-folder-icon-wrap">
@@ -78,9 +72,9 @@ export default function Archive() {
               </svg>
             </span>
             <span className="ref-folder-name font-mono">{folder.label}</span>
-          </motion.button>
+          </MotionLink>
         ))}
       </motion.div>
-    </div>
+    </main>
   );
 }

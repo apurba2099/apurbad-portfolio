@@ -1,13 +1,12 @@
 import { useState } from "react";
-import { useNavigate } from "react-router-dom";
-import { usePageTitle } from "../../hooks/usePageTitle";
+import { Link } from "react-router-dom";
 import "./Archive.css";
 
-import archive_1 from "../../assets/images/archive_1.jpg";
-import archive_2 from "../../assets/images/archive_2.jpg";
-import archive_3 from "../../assets/images/archive_3.jpg";
-import archive_4 from "../../assets/images/archive_4.jpg";
-import archive_5 from "../../assets/images/archive_5.jpg";
+import archive_1 from "../../assets/images/archive_1.webp";
+import archive_2 from "../../assets/images/archive_2.webp";
+import archive_3 from "../../assets/images/archive_3.webp";
+import archive_4 from "../../assets/images/archive_4.webp";
+import archive_5 from "../../assets/images/archive_5.webp";
 
 const archiveImages = [
   {
@@ -45,21 +44,16 @@ const archiveImages = [
 ];
 
 export default function ArchiveGallery() {
-  const navigate = useNavigate();
-  usePageTitle("Gallery");
   const [selectedImage, setSelectedImage] = useState(null);
 
   const openImage = (item) => setSelectedImage(item);
   const closeImage = () => setSelectedImage(null);
 
   return (
-    <div className="archive-page-container">
+    <main className="archive-page-container">
       {/* Top Header with Back Button */}
       <div className="page-header-row">
-        <button
-          type="button"
-          className="back-icon-btn"
-          onClick={() => navigate("/archive")}
+        <Link className="back-icon-btn" to="/archive"
           aria-label="Go back to archive"
         >
           <svg
@@ -76,7 +70,7 @@ export default function ArchiveGallery() {
             <path d="m12 19-7-7 7-7"></path>
             <path d="M19 12H5"></path>
           </svg>
-        </button>
+        </Link>
         <h1 className="section-heading !mb-0">Gallery</h1>
       </div>
 
@@ -89,12 +83,12 @@ export default function ArchiveGallery() {
             onClick={() => openImage(item)}
             role="button"
             tabIndex={0}
-            onKeyDown={(e) => e.key === "Enter" && openImage(item)}
+            onKeyDown={(e) => (e.key === "Enter" || e.key === " ") && (e.preventDefault(), openImage(item))}
             aria-label={`View photo: ${item.imageQuote}`}
           >
             <img
               src={item.image}
-              alt={`Archive ${item.id}`}
+              alt={item.imageQuote}
               className="ref-gallery-img"
               loading="lazy"
               decoding="async"
@@ -166,6 +160,6 @@ export default function ArchiveGallery() {
           </div>
         </div>
       )}
-    </div>
+    </main>
   );
 }

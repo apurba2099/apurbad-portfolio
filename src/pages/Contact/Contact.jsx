@@ -1,6 +1,5 @@
 import { useState } from "react";
-import { usePageTitle } from "../../hooks/usePageTitle";
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { toast, ToastContainer } from "react-toastify";
 import "react-toastify/dist/ReactToastify.css";
 import "./Contact.css";
@@ -35,8 +34,6 @@ const connectLinks = [
 ];
 
 export default function Contact() {
-  const navigate = useNavigate();
-  usePageTitle("Contact");
 
   const [formData, setFormData] = useState({
     name: "",
@@ -98,7 +95,7 @@ export default function Contact() {
   };
 
   return (
-    <div className="contact-page-container">
+    <main className="contact-page-container">
       <ToastContainer
         position="bottom-right"
         autoClose={4000}
@@ -114,10 +111,7 @@ export default function Contact() {
 
       {/* Top Header with Back Button */}
       <div className="page-header-row">
-        <button
-          type="button"
-          className="back-icon-btn"
-          onClick={() => navigate("/")}
+        <Link className="back-icon-btn" to="/"
           aria-label="Go back"
         >
           <svg
@@ -134,7 +128,7 @@ export default function Contact() {
             <path d="m12 19-7-7 7-7"></path>
             <path d="M19 12H5"></path>
           </svg>
-        </button>
+        </Link>
         <h1 className="section-heading !mb-0">Contact</h1>
       </div>
 
@@ -256,6 +250,6 @@ export default function Contact() {
           ))}
         </div>
       </section>
-    </div>
+    </main>
   );
 }

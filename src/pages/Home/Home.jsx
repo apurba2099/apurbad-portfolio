@@ -1,7 +1,6 @@
-import { useNavigate } from "react-router-dom";
+import { Link } from "react-router-dom";
 // eslint-disable-next-line no-unused-vars
 import { motion } from "motion/react";
-import { usePageTitle } from "../../hooks/usePageTitle";
 import { ScrollReveal } from "../../components/Motion/MotionPrimitives";
 import {
   EASE_OUT_EXPO,
@@ -15,12 +14,12 @@ import {
   formatCompanyTotalDuration,
   formatPositionTimeline,
 } from "../../utils/experienceDuration";
-import profileImage from "../../assets/images/profile.jpg";
-import coverPhoto from "../../assets/images/cover-photo.png";
-import project_10 from "../../assets/images/project-10.png";
-import project_11 from "../../assets/images/project-11.png";
-import project_3 from "../../assets/images/project-3.png";
-import project_1 from "../../assets/images/project-1.png";
+import profileImage from "../../assets/images/profile.webp";
+import coverPhoto from "../../assets/images/cover-photo.webp";
+import project_10 from "../../assets/images/project-10.webp";
+import project_11 from "../../assets/images/project-11.webp";
+import project_3 from "../../assets/images/project-3.webp";
+import project_1 from "../../assets/images/project-1.webp";
 import Exp_1 from "../../assets/images/exp_1_dts.png";
 import Exp_2 from "../../assets/images/exp_2_cloud_cad.png";
 import {
@@ -47,6 +46,8 @@ const GHLIcon = () => (
   <img
     src="https://i.ibb.co/PvWhbdKN/ghl.jpg"
     alt="GHL"
+    loading="lazy"
+    decoding="async"
     width="24"
     height="24"
     style={{ borderRadius: "4px", objectFit: "contain", display: "block" }}
@@ -211,15 +212,13 @@ const connectLinks = [
 ];
 
 export default function Home() {
-  const navigate = useNavigate();
-  usePageTitle(null);
 
   return (
-    <div className="home-container">
+    <main className="home-container">
       {/* ── HERO HEADER ── */}
       <motion.header
         className="hero-header"
-        initial={{ opacity: 0, y: 12 }}
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.45, ease: EASE_OUT_EXPO }}
       >
@@ -227,6 +226,8 @@ export default function Home() {
           src={coverPhoto}
           alt=""
           className="hero-banner-bg"
+          fetchPriority="high"
+          decoding="async"
           aria-hidden="true"
         />
         <div className="hero-banner-overlay"></div>
@@ -241,7 +242,7 @@ export default function Home() {
           </div>
           <motion.div
             className="hero-avatar-wrap"
-            initial={{ opacity: 0, scale: 0.92 }}
+            initial={false}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.45, delay: 0.08, ease: EASE_OUT_EXPO }}
           >
@@ -266,7 +267,7 @@ export default function Home() {
       {/* ── ABOUT SECTION ── */}
       <motion.section
         className="page-section"
-        initial={{ opacity: 0, y: 10 }}
+        initial={false}
         animate={{ opacity: 1, y: 0 }}
         transition={{ duration: 0.36, delay: 0.06, ease: EASE_OUT_EXPO }}
       >
@@ -577,10 +578,7 @@ export default function Home() {
         <h2 className="section-heading no-dot">Finding Something Else?</h2>
         <p className="finding-links">
           Check out my{" "}
-          <button
-            type="button"
-            className="link-accent link-btn"
-            onClick={() => navigate("/project")}
+          <Link className="link-accent link-btn" to="/project"
           >
             <span>Projects</span>
             <svg
@@ -598,12 +596,9 @@ export default function Home() {
               <path d="M7 7h10v10"></path>
               <path d="M7 17 17 7"></path>
             </svg>
-          </button>
+          </Link>
           , browse the{" "}
-          <button
-            type="button"
-            className="link-accent link-btn"
-            onClick={() => navigate("/archive")}
+          <Link className="link-accent link-btn" to="/archive"
           >
             <span>Archive</span>
             <svg
@@ -621,12 +616,9 @@ export default function Home() {
               <path d="M7 7h10v10"></path>
               <path d="M7 17 17 7"></path>
             </svg>
-          </button>
+          </Link>
           , or leave a note on the{" "}
-          <button
-            type="button"
-            className="link-accent link-btn"
-            onClick={() => navigate("/guestbook")}
+          <Link className="link-accent link-btn" to="/guestbook"
           >
             <span>Guestbook</span>
             <svg
@@ -644,10 +636,10 @@ export default function Home() {
               <path d="M7 7h10v10"></path>
               <path d="M7 17 17 7"></path>
             </svg>
-          </button>
+          </Link>
           .
         </p>
       </ScrollReveal>
-    </div>
+    </main>
   );
 }
